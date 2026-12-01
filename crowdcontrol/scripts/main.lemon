@@ -334,41 +334,25 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
     }
     if (code == "shieldFire")
     {
-        u32 ABackUp = A1
-        A1 = 0xffffb000
-        ItemEffect.ApplyShieldFire()
-        A1 = ABackUp
-
+        CrowdControl.applyShield(char.bonus.SHIELD_FIRE)
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         return
     }
     if (code == "shieldBubble")
     {
-        u32 ABackUp = A1
-        A1 = 0xffffb000
-        ItemEffect.ApplyShieldBubble()
-        A1 = ABackUp
-
+        CrowdControl.applyShield(char.bonus.SHIELD_BUBBLE)
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         return
     }
     if (code == "shieldThunder")
     {
-        u32 ABackUp = A1
-        A1 = 0xffffb000
-        ItemEffect.ApplyShieldLightning()
-        A1 = ABackUp
-
+        CrowdControl.applyShield(char.bonus.SHIELD_LIGHTNING)
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         return
     }
     if (code == "shieldBlue")
     {
-        u32 ABackUp = A1
-        A1 = 0xffffb000
-        ItemEffect.applyShield(0, addressof(InstaShield.Init), SFX_CLASSICSHIELD)
-        A1 = ABackUp
-
+        CrowdControl.applyShield(0)
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         return
     }
@@ -1266,6 +1250,50 @@ function void CrowdControl.SlapPlayer()
     }
 
     A0 = ABackUp
+}
+
+
+function void CrowdControl.applyShield(u8 shieldType)
+{
+    u32 ABackup = A1
+    A1 = 0xffffb000
+    
+    u32 initRoutine = addressof(InstaShield.Init)
+    u8 soundId = SFX_CLASSICSHIELD
+
+    if (shieldType == char.bonus.SHIELD_FIRE)
+    {
+        initRoutine = addressof(FireShield.Init)
+        soundId = SFX_FIRESHIELD
+    }
+    else if (shieldType == char.bonus.SHIELD_LIGHTNING)
+    {
+        initRoutine = addressof(LightningShield.Init)
+        soundId = SFX_LIGHTNINGSHIELD
+    }
+    else if (shieldType == char.bonus.SHIELD_BUBBLE)
+    {
+        initRoutine = addressof(BubbleShield.Init)
+        soundId = SFX_BUBBLESHIELD
+    }
+
+	u8[A1 + 0x2b] &= ~char.bonus.ALL_SHIELDS
+	u8[A1 + 0x2b] |= (char.bonus.ANY_SHIELD | shieldType)
+	playMusic(soundId)
+
+	u32 shieldObjectAddress = 0xffffcce8
+#if STANDALONE
+	// Attention if we're right during lightning shield flash effect in water
+	if (u32[shieldObjectAddress] == addressof(LightningShield.ResetWaterPalette))
+	{
+		copyMemory(0xfffff080, 0xfffff000, 0x80)
+	}
+#endif
+
+	u32[shieldObjectAddress] = initRoutine
+	u16[shieldObjectAddress + 0x42] = A1.u16
+
+    A1 = ABackup
 }
 
 function void CrowdControl.SpawnEarthQuakeObject()
