@@ -20,24 +20,27 @@ function bool EnemyUtils.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
 
 	bool prioFlag = (objA0.sprite_attributes & sprite_attribute.PRIORITY) != 0
 	bool flipX = (objA0.render_flags & render_flag.FLIP_X) != 0
-	
+
 	if (objA0.update_address == makeCallable(Jimmy.Update))
 	{
 		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("jimmy-%d",objA0.animation.frame), px, py, renderQueue)
 		spr.setFlipX(flipX)
 		spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	if (objA0.update_address == makeCallable(Jimmy.Smoke))
 	{
 		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("jimmy-exhaust-%d",objA0.animation.frame), px, py, renderQueue)
 		spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	if (objA0.update_address == makeCallable(Asteron.Update))
 	{
 		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("asteron-%d",objA0.animation.frame), px, py, renderQueue)
 		spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	if (objA0.update_address == makeCallable(Asteron.Spike))
@@ -45,6 +48,7 @@ function bool EnemyUtils.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
 		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("asteron-spike-%d",objA0.animation.frame), px, py, renderQueue)
 		spr.setFlipX(flipX)
 		spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	if (objA0.update_address == makeCallable(Meansteron.Update))
@@ -52,6 +56,7 @@ function bool EnemyUtils.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
 		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("asteron-%d",objA0.animation.frame), px, py, renderQueue)
 		spr.setBlendMode(1)
 		spr.setRotation( 360.0f * objA0.value3b / 256.0f )
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	if (objA0.update_address == makeCallable(Meansteron.Spike))
@@ -59,6 +64,7 @@ function bool EnemyUtils.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
 		SpriteHandle spr = Renderer.addSpriteHandle("asteron-spike-0", px, py, renderQueue)
 		spr.setBlendMode(1)
 		spr.setRotation( 360.0f * objA0.value3b / 256.0f )
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
 		return true
 	}
 	return false
