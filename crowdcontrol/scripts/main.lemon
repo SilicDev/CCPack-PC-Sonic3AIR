@@ -914,6 +914,7 @@ function bool Standalone.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         SpriteHandle spr = Renderer.addSpriteHandle(stringformat("falling_rocks_0x%02x", objA0.subtype2c), px, py, renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         // spr.setCoordinateSpace(1)
         return true
     }
