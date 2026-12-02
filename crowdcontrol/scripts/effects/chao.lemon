@@ -5,8 +5,6 @@ CROWD CONTROL - CHAO FOLLOWERS
 
 OBJECT FIELD USAGE
 
-value32  : object utils user id marker (2 = Coding Avengers) 
-
 value39  : current mode (CROWD_CONTROL_CHAO_MODE_*)
 value3b  : X jitter offset (signed s8 stored in u8)
 value3a  : Y offset from player (signed s8 stored in u8)
@@ -75,7 +73,7 @@ constant array<string> CROWD_CONTROL_CHAO_CHARACTERS =
     "CBK"
 }
 
-constant u16 CROWD_CONTROL_CHAO_DEFAULT_LIFETIME_TICKS = 900
+constant u16 CROWD_CONTROL_CHAO_DEFAULT_LIFETIME_TICKS = 2000
 constant u16 CROWD_CONTROL_CHAO_HIT_LIFE_PENALTY = 300
 
 constant u16 CROWD_CONTROL_CHAO_TELEPORT_SNAP_DIST = 800
@@ -118,8 +116,7 @@ function u32 CrowdControl_Chao.trySpawn(string viewerName)
         return CCStatusCode.RETRY
     }
 
-    objA1.update_address = 0x060d32
-    objA1.value32 = 2
+    objA1.update_address = makeCallable(CrowdControl_Chao.update)
 
     CrowdControl_Chao.activeCount += 1
 
@@ -868,24 +865,9 @@ function s8 CrowdControl_ChaoHelper.getOffsetY()
     return s8(objA0.value3a)
 }
 
-
-
-//# address-hook(0x060d32) end(0x060d3e)
-function void fn060d32()
-{
-    if ((global.game_mode & 0x7f) > 0 && objA0.value32 == 2)
-    {
-        CrowdControl_Chao.update()
-    }
-    else
-    {
-        base.fn060d32()
-    }
-}
-
 function bool Standalone.onWriteToSpriteTable(s16 px, s16 py, u16 rq)
 {
-    if (objA0.update_address == 0x060d32 && (global.game_mode & 0x7f) > 0  && objA0.value32 == 2)
+    if (objA0.update_address == makeCallable(CrowdControl_Chao.update))
     {
         CrowdControl_Chao.draw(rq)
     }
