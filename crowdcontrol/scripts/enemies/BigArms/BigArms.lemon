@@ -960,6 +960,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Body.Update)) 
@@ -968,6 +969,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Body.WaitParentActive)) 
@@ -976,6 +978,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Back.Update)) 
@@ -984,6 +987,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Back.WaitParentActive)) 
@@ -992,6 +996,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Thruster.Update)) 
@@ -1000,6 +1005,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Thruster.WaitParentActive)) 
@@ -1008,6 +1014,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Arm.MainUpdate)) 
@@ -1016,6 +1023,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Hands.UpdateGrapped)) 
@@ -1024,6 +1032,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Hands.Update)) 
@@ -1032,6 +1041,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Hands.WaitParentActive)) 
@@ -1040,6 +1050,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Elbow.Update)) 
@@ -1048,6 +1059,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     if (objA0.update_address == makeCallable(BigArms.Elbow.WaitParentActive)) 
@@ -1056,6 +1068,7 @@ function bool BigArms.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     return false
