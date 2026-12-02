@@ -3,7 +3,7 @@ function void RobotnikHead.Init()
 {
     setupObjectAttributesFull(0x06812e)
     u32[A0 + 0x30] = 0x0681cc
-    
+
 
     A1 = 0xffff0000 + u16[A0 + 0x46]
     u8[A0 + 0x0a] |= (u8[A1 + 0x0a] & 0x80)
@@ -37,7 +37,7 @@ function void RobotnikHead.Defeated()
         Object.animationProgress(0x0681cc)
     }
 
-#if STANDALONE
+    #if STANDALONE
     // Check if parent object's priority flag changes (triggered in "fn073056")
     A1 = 0xffff0000 + u16[A0 + 0x46]
     if ((u8[A0 + 0x0a] & 0x80) != (u8[A1 + 0x0a] & 0x80))
@@ -49,7 +49,7 @@ function void RobotnikHead.Defeated()
             objA0.animation.sprite = 1
         }
     }
-#endif
+    #endif
 }
 
 
@@ -96,6 +96,7 @@ function bool RobotnikHead.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
         spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
         spr.setBlendMode(1)
         // spr.setCoordinateSpace(1)
+        spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
         return true
     }
     return false
