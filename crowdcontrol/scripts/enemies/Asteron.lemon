@@ -18,7 +18,8 @@ function void Asteron.Update()
 	else if (objA0.base_state == Asteron.state.homing)
 		Asteron.Home()
 
-	Enemy.DrawOrUnload()
+	if (objA0.update_address == makeCallable(Asteron.Update))
+		Enemy.DrawOrUnload()
 }
 
 function void Asteron.Init()
@@ -33,24 +34,24 @@ function void Asteron.Init()
 
 	objA0.velocity.x = 0
 	objA0.velocity.y = 0
-	
+
 	objA0.animation.frame = 0
 	objA0.animation.timer = 0
-	
+
 	objA0.collision_attributes = collision.size.8x8 | collision.flag.THREAT
 	objA0.hitbox_extends.x = 8
 	objA0.hitbox_extends.y = 8
-	
+
 	objA0.box_size.x = 16
 	objA0.box_size.y = 16
-	
+
 	objA0.base_state = Asteron.state.pause
 	objA0.animation.timer = Asteron.pause.duration
 }
 
 function void Asteron.Pause()
 {
-	
+
 	if (objA0.animation.timer > 0)
 	{
 		objA0.animation.timer--
