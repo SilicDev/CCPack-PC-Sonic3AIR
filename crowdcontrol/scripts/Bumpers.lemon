@@ -27,28 +27,28 @@ function void Bumper.Init()
 	if (competition_mode.active)
 	{
 		objA0.mapping_offset = 0x2322ee
-	#if STANDALONE
+		#if STANDALONE
 		objA0.sprite_attributes = 0x0300	// Fix for wrong palette line usage, #contributed by Legobouwer
-	#else
+		#else
 		objA0.sprite_attributes = (sprite_attribute.PALETTE.LINE1 | 0x0300)
-	#endif
+		#endif
 		objA0.update_address = addressof(Bumper.CompetitionUpdate)
 		Bumper.CompetitionUpdate()
 		return
 	}
 	if (objA0.flags2e != 0)
 	{
-        objA0.position.x.frac = 1 // unused for any object except the player, using it as a flag
+		objA0.position.x.frac = 1 // unused for any object except the player, using it as a flag
 		objA0.mapping_offset = 0x2322ee
-	#if STANDALONE
+		#if STANDALONE
 		objA0.sprite_attributes = 0x0300	// Fix for wrong palette line usage, #contributed by Legobouwer
-	#else
+		#else
 		objA0.sprite_attributes = (sprite_attribute.PALETTE.LINE1 | 0x0300)
-	#endif
+		#endif
 		objA0.update_address = addressof(Bumper.MainUpdate)
 		Bumper.MainUpdate()
-        return
-    }
+		return
+	}
 
 	objA0.mapping_offset = 0x2322ce
 	objA0.sprite_attributes = (sprite_attribute.PALETTE.LINE2 | 0x0364)
@@ -94,15 +94,15 @@ function void Bumper.MainUpdate()
 	{
 		Bumper.CheckCollision()
 	}
-    if (objA0.position.x.frac == 1)
-    {
-        objA0.countdown_value--
-        if (objA0.countdown_value == 0)
-        {
-            UnloadObject()
+	if (objA0.position.x.frac == 1)
+	{
+		objA0.countdown_value--
+		if (objA0.countdown_value == 0)
+		{
+			UnloadObject()
 			return
-        }
-    }
+		}
+	}
 
 	Object.animationUpdate(0x033094)
 	D0.u16 = (u16[A0 + 0x30] & 0xff80) - level.despawn_position.x
@@ -279,13 +279,14 @@ function void Bumper.CompetitionDraw()
 
 function bool Bumper.onWriteToSpriteTable(s16 px, s16 py, u16 renderQueue)
 {
-    if (objA0.update_address == addressof(Bumper.MainUpdate) && u16[A0 + 0x2e] != 0)
-    {
-        SpriteHandle spr = Renderer.addSpriteHandle(stringformat("bumper_0x%02x", objA0.animation.frame), px, py, renderQueue)
-        spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
-        spr.setBlendMode(1)
-        // spr.setCoordinateSpace(1)
-        return true
-    }
-    return false
+	if (objA0.update_address == addressof(Bumper.MainUpdate) && u16[A0 + 0x2e] != 0)
+	{
+		SpriteHandle spr = Renderer.addSpriteHandle(stringformat("bumper_0x%02x", objA0.animation.frame), px, py, renderQueue)
+		spr.setFlipX(objA0.render_flags & render_flag.FLIP_X)
+		spr.setBlendMode(1)
+		spr.setPriorityFlag(GLENTOPHER_PLAYER_INFO_UTIL.player1HasPriority())
+		// spr.setCoordinateSpace(1)
+		return true
+	}
+	return false
 }
