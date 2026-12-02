@@ -415,6 +415,10 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             }
             u16[A1 + 0x2e] = 600
             objA1.countdown_callback = addressof(UnloadObject)
+            A0 = A1
+            // force monitor init so we can change the priority after
+            MonitorIntact.Init()
+            objA0.sprite_attributes |= u16[0xffffb00a] & sprite_attribute.PRIORITY
             A0 = ABackUp
 
             CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
@@ -1258,7 +1262,7 @@ function void CrowdControl.applyShield(u8 shieldType)
 {
     u32 ABackup = A1
     A1 = 0xffffb000
-    
+
     u32 initRoutine = addressof(InstaShield.Init)
     u8 soundId = SFX_CLASSICSHIELD
 
@@ -1278,21 +1282,21 @@ function void CrowdControl.applyShield(u8 shieldType)
         soundId = SFX_BUBBLESHIELD
     }
 
-	u8[A1 + 0x2b] &= ~char.bonus.ALL_SHIELDS
-	u8[A1 + 0x2b] |= (char.bonus.ANY_SHIELD | shieldType)
-	playMusic(soundId)
+    u8[A1 + 0x2b] &= ~char.bonus.ALL_SHIELDS
+    u8[A1 + 0x2b] |= (char.bonus.ANY_SHIELD | shieldType)
+    playMusic(soundId)
 
-	u32 shieldObjectAddress = 0xffffcce8
-#if STANDALONE
-	// Attention if we're right during lightning shield flash effect in water
-	if (u32[shieldObjectAddress] == addressof(LightningShield.ResetWaterPalette))
-	{
-		copyMemory(0xfffff080, 0xfffff000, 0x80)
-	}
-#endif
+    u32 shieldObjectAddress = 0xffffcce8
+    #if STANDALONE
+    // Attention if we're right during lightning shield flash effect in water
+    if (u32[shieldObjectAddress] == addressof(LightningShield.ResetWaterPalette))
+    {
+        copyMemory(0xfffff080, 0xfffff000, 0x80)
+    }
+    #endif
 
-	u32[shieldObjectAddress] = initRoutine
-	u16[shieldObjectAddress + 0x42] = A1.u16
+    u32[shieldObjectAddress] = initRoutine
+    u16[shieldObjectAddress + 0x42] = A1.u16
 
     A1 = ABackup
 }
