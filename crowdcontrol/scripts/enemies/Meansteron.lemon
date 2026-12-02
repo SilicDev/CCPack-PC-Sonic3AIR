@@ -20,7 +20,8 @@ function void Meansteron.Update()
 	else if (objA0.base_state == Meansteron.state.homing)
 		Meansteron.Home()
 
-	Enemy.DrawOrUnload()
+	if (objA0.update_address == makeCallable(Meansteron.Update))
+		Enemy.DrawOrUnload()
 }
 
 function void Meansteron.Init()
@@ -35,17 +36,17 @@ function void Meansteron.Init()
 
 	objA0.velocity.x = 0
 	objA0.velocity.y = 0
-	
+
 	objA0.animation.frame = 0
 	objA0.animation.timer = 0
-	
+
 	objA0.collision_attributes = collision.size.8x8 | collision.flag.THREAT
 	objA0.hitbox_extends.x = 8
 	objA0.hitbox_extends.y = 8
-	
+
 	objA0.box_size.x = 16
 	objA0.box_size.y = 16
-	
+
 	objA0.base_state = Meansteron.state.homing
 	objA0.animation.timer = Meansteron.homing.duration
 
@@ -131,7 +132,7 @@ function void Meansteron.Home()
 function bool Meansteron.AccelerateTowardsPlayer(double strength)
 {
 
-	
+
 
 	A1 = 0xffffb000 // player object	
 	// get vector to player
