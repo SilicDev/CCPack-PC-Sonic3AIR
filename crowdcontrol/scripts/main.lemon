@@ -450,6 +450,11 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
     }
     if (code == "Kill")
     {
+        if (global.zone >= 0x13 || global.game_mode == GAME_MODE_BLUE_SPHERES_MENU)
+        {
+            CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
+            return
+        }
         u32 ABackUp = A0
         A0 = 0xffffb000
         Character.Die_noSound()
