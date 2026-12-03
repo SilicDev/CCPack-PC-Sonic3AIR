@@ -600,15 +600,21 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
             return
         }
+        u32 A0BackUp = A0
+        u32 A4BackUp = A4
+        A4 = addressof(global.move.speedcap)
+        A0 = 0xffffb000
         global.chaos_emeralds = 0
         global.super_emeralds = 0
         global.traded_emeralds = 0
         Character.cancelSuperTransformation()
-        CrowdControl.SlapPlayer()
         if (global.zone != ZONE_DDZ)    // No music change in DDZ
         {
             chooseFittingMusic()
         }
+        CrowdControl.SlapPlayer()
+        A0 = A0BackUp
+        A4 = A4BackUp
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         return
     }
