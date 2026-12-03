@@ -134,12 +134,12 @@ function void RenderHUD()
 
 function void Standalone.onLevelStart() 
 {
-    MEPHILES.timer = 0
+    //MEPHILES.timer = 0
     base.Standalone.onLevelStart()
 }
 
 function void Standalone.onRestartAtCheckpoint() 
 {
-    MEPHILES.timer = 0
+    //MEPHILES.timer = 0
     base.Standalone.onRestartAtCheckpoint()
 }
