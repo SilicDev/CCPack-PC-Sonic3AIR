@@ -41,9 +41,9 @@ class Sonic3AIR : SimpleTCPPack<SimpleTCPServerConnector>
                         SessionCooldown = 5
                     },
                 new("Shove", "Shove")
-                    { Price = 10, Description = "Shove the player forward with lots of speed." },
+                    { Price = 20, Description = "Shove the player forward with lots of speed." },
                 new("Reverse!", "Reverse")
-                    { Price = 10, Description = "Shove the player backward with lots of speed." },
+                    { Price = 20, Description = "Shove the player backward with lots of speed." },
                 new("Grant Speed Shoes", "SpeedShoes")
                     { Price = 40, Description = "Gives Speed Shoes to the player." },
                 new("Grant Invincibility", "Invincibility")
