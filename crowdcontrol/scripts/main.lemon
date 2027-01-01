@@ -61,6 +61,8 @@ global u16 gravity_value = 1
 
 global u32 deaths = 0
 
+global u32 shove_timer = 0;
+
 //# pre-update-hook
 function void PreFrameUpdate()
 {
@@ -260,6 +262,10 @@ function void PreFrameUpdate()
     CrowdControl.prev_paused = CrowdControl.paused
     if (!global.game.paused)
     {
+        if (shove_timer > 0)
+        {
+            shove_timer--
+        }
         if (BigArms.Timer > 0)
         {
             BigArms.Timer--
@@ -427,7 +433,7 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
         CrowdControl.sendResponse(id, CCStatusCode.RETRY, "Object memory is full")
         return
     }
-    if (code == "Slap" && u8[0xffffb000 + 0x2e] == 0)
+    if (code == "Slap")
     {
         if (u8[0xffffb000 + 0x2e] != 0)
         {
@@ -450,7 +456,7 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
     }
     if (code == "Kill")
     {
-        if (global.zone >= 0x13 || global.game_mode == GAME_MODE_BLUE_SPHERES_MENU)
+        if (global.zone >= ZONE_BONUS_GM || global.game_mode == GAME_MODE_BLUE_SPHERES_MENU)
         {
             CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
             return
@@ -464,6 +470,11 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
     }
     if (code == "Shove")
     {
+        if (shove_timer > 0)
+        {
+            CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
+            return
+        }
         u32 ABackUp = A0
         A0 = 0xffffb000
         char.position.x.u16 += 8
@@ -476,12 +487,18 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
         char.state = char.state.RUNNING
 
         playSound(SFX_SPRING)
+        shove_timer = 90
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         A0 = ABackUp
         return
     }
     if (code == "Reverse")
     {
+        if (shove_timer > 0)
+        {
+            CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
+            return
+        }
         u32 ABackUp = A0
         A0 = 0xffffb000
         char.position.x.u16 -= 8
@@ -494,6 +511,7 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
         char.state = char.state.RUNNING
 
         playSound(SFX_SPRING)
+        shove_timer = 90
         CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
         A0 = ABackUp
         return
@@ -644,7 +662,7 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
     {
         if (u8[0xffffb000 + 0x2b] && char.bonus.INVINCIBLE)
         {
-            CrowdControl.sendResponse(id, CCStatusCode.SUCCESS, "")
+            CrowdControl.sendResponse(id, CCStatusCode.RETRY, "")
             return
         }
         u32 ABackUp = A1 //A1 needed for ItemEffect.Apply*
@@ -1365,7 +1383,7 @@ function u32 seekObjectTableFor(u32 update_address, u8 min)
 
 function u32 seekObjectTableFor(u32 update_address, u8 min, u8 max)
 {
-    for (u8 i = min; i < max; i++)
+    for (u32 i = min; i < max; i++)
     {
         if (u32[0xFFFFB000 + (OBJECT_SIZE * i) + 0x00] == update_address)
         {
@@ -1377,7 +1395,7 @@ function u32 seekObjectTableFor(u32 update_address, u8 min, u8 max)
 
 function void unloadChildrenAt(u32 update_address, bool recursive)
 {
-    for (u8 i = 3; i < 110; i++)
+    for (u32 i = 3; i < 110; i++)
     {
         u32 addr = 0xFFFFB000 + (OBJECT_SIZE * i)
         u32 parent = 0xFFFF0000 + u16[addr + 0x46]
