@@ -364,12 +364,10 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             A0 = 0xffffb000
             objA1.update_address = addressof(Bumper.Init)//0x032ef0
             objA1.base_state = 0
-            objA1.position.x = camera.position.x
-            objA1.position.y = camera.position.y
-            objA1.position.x.u16 += System.rand() & 0x3F - 0x20
-            objA1.position.y.u16 += System.rand() & 0x3F - 0x20
-            objA1.position.x.u16 += (getScreenWidth() / 2)
-            objA1.position.y.u16 += (getScreenHeight() / 2)
+            objA1.position.x = char.position.x
+            objA1.position.y = char.position.y
+            objA1.position.x.u16 += (System.rand() & 0x3F) - 0x20
+            objA1.position.y.u16 += (System.rand() & 0x3F) - 0x20
             if (char.flags & char.flag.FACING_LEFT)
             {
                 objA1.position.x.u16 -= 64 + char.box_size.x
@@ -399,12 +397,10 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             objA1.base_state = 0
             objA1.subtype2c = 0x02
             objA1.state = 0x02
-            objA1.position.x = camera.position.x
-            objA1.position.y = camera.position.y
-            objA1.position.x.u16 += System.rand() & 0x1F - 0x10
-            objA1.position.y.u16 += System.rand() & 0x1F - 0x10
-            objA1.position.x.u16 += (getScreenWidth() / 2)
-            objA1.position.y.u16 += (getScreenHeight() / 2)
+            objA1.position.x = char.position.x
+            objA1.position.y = char.position.y
+            objA1.position.x.u16 += (System.rand() & 0x1F) - 0x10
+            objA1.position.y.u16 += (System.rand() & 0x1F) - 0x10
             if (char.flags & char.flag.FACING_LEFT)
             {
                 objA1.position.x.u16 -= 32 + char.box_size.x
@@ -665,10 +661,9 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             A0 = 0xffffb000
             objA1.update_address = addressof(Spring.BaseUpdate)//0x022d06
             objA1.subtype2c = 0x01
-            objA1.position.x = camera.position.x
-            objA1.position.y = camera.position.y
-            objA1.position.x.u16 += (getScreenWidth() / 2)
-            objA1.position.y.u16 += (getScreenHeight() / 2) + 52
+            objA1.position.x = char.position.x
+            objA1.position.x.u16 += (System.rand() & 0x3F) - 0x20
+            objA1.position.y = char.position.y + 52
             if (char.flags & char.flag.FACING_LEFT)
             {
                 objA1.position.x.u16 -= 32 + char.box_size.x
@@ -696,10 +691,9 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
             A0 = 0xffffb000
             objA1.update_address = addressof(Spring.BaseUpdate)//0x022d06
             objA1.subtype2c = 0x10
-            objA1.position.x = camera.position.x
-            objA1.position.y = camera.position.y
-            objA1.position.x.u16 += (getScreenWidth() / 2)
-            objA1.position.y.u16 += (getScreenHeight() / 2) + 32
+            objA1.position.x = char.position.x
+            objA1.position.y = char.position.y
+            objA1.position.y.u16 += (System.rand() & 0x3F) - 0x20
             if (char.flags & char.flag.FACING_LEFT)
             {
                 objA1.position.x.u16 -= 48 + char.box_size.x
