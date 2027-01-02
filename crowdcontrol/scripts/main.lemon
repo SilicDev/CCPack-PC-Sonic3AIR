@@ -61,6 +61,8 @@ global u16 gravity_value = 1
 
 global u32 deaths = 0
 
+global bool CrowdControl.IsBonusStage = false
+
 //# pre-update-hook
 function void PreFrameUpdate()
 {
@@ -530,6 +532,7 @@ function void CrowdControl.triggerEffect(u32 id, string code, s32 quantity, s32 
         }
 
         fn02d1cc()
+        CrowdControl.IsBonusStage = true
         global.stage_type = 2
         u16 stage = Checkpoint.selectBonusStage()
         if (stage == 0)
@@ -1003,6 +1006,18 @@ function void Debugging.debugDraw()
 }
 
 #endif
+
+//# address-hook(0x02d234) end(0x02d336)
+function void SetupCharacterAtLastCheckpoint()
+{
+    if (CrowdControl.IsBonusStage)
+    {
+        global.stage_type = 2
+        CrowdControl.IsBonusStage = false
+        checkpoint.number = level.backup.checkpoint
+    }
+    base.SetupCharacterAtLastCheckpoint()
+}
 
 // Did you know that each level handles its own screenshake?
 //# address-hook(0x04ed90) end(0x04edb0)
